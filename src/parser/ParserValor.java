@@ -18,11 +18,11 @@ public class ParserValor {
     private int indiceCor = 0;
     private final Color[] paletaCores = {
         new Color(220, 50, 50),   // Vermelho
-        new Color(50, 180, 50),   // Verde
-        new Color(70, 100, 220),  // Azul
-        new Color(200, 50, 200),  // Magenta
         new Color(230, 120, 0),   // Laranja
-        new Color(0, 180, 180)    // Ciano
+        new Color(50, 180, 50),   // Verde
+        new Color(0, 180, 180),    // Ciano
+        new Color(70, 100, 220),  // Azul
+        new Color(200, 50, 200)  // Magenta
     };
 
     public static ParserValor parse( String expressao ) {

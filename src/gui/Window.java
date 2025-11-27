@@ -107,8 +107,15 @@ public class Window extends EngineFrame {
             }
 
             if (parser.getRaizArvore() != null) {
+		double escala = 1;
+		int altura = alturaArvore(parser.getRaizArvore());
+		if ( altura > 4 ) escala = .75; 
+		if ( altura > 6 ) escala = .5; 
+		if ( altura > 8 ) escala = .25; 
+		if ( altura > 10 ) escala = .2; 
+
                 drawText("Árvore:", 650, 100, 20, GRAY);
-                desenharArvore(parser.getRaizArvore(), 800, 140, 140);
+                desenharArvore(parser.getRaizArvore(), 800, 140, 140, escala);
             }
         }
     }
@@ -122,37 +129,50 @@ public class Window extends EngineFrame {
         return x + measureText(txt, 20);
     }
 
-    private void desenharArvore(No no, double x, double y, double offset) {
+    private void desenharArvore(No no, double x, double y, double offset, double escala) {
         if (no == null) return;
-
-        double raio = 16;
-        double distY = 45;
-        double fatorReducao = 2.0;
+	
+	
+        double raio = 16 * escala;
+        double distY = 45 * escala;
+        double fatorReducao = 2;
 
         if (no.esquerda != null) {
             drawLine(x, y, x - offset, y + distY, GRAY);
-            desenharArvore(no.esquerda, x - offset, y + distY, offset / fatorReducao);
+            desenharArvore(no.esquerda, x - offset, y + distY, offset / fatorReducao, escala);
         }
         if (no.direita != null) {
             drawLine(x, y, x + offset, y + distY, GRAY);
-            desenharArvore(no.direita, x + offset, y + distY, offset / fatorReducao);
+            desenharArvore(no.direita, x + offset, y + distY, offset / fatorReducao, escala);
         }
 
         fillCircle(x, y, raio, no.cor);
         drawCircle(x, y, raio, GRAY);
 
         if (no.operador.isEmpty()) {
-            int textW = measureText(no.valor, 14);
-            drawText(no.valor, x - textW / 2, y - 5, 14, GRAY);
+            int textW = measureText(no.valor, (int) (14 * escala));
+            drawText(no.valor, x - textW / 2, y - 5, (int)(escala * 14), GRAY);
         } else {
-            int opW = measureText(no.operador, 10);
-            drawText(no.operador, x - opW / 2, y - 12, 12, BLACK);
+            int opW = measureText(no.operador, (int) (10* escala));
+            drawText(no.operador, x - opW / 2, y - 12, (int)(escala * 12), BLACK);
 
-            int resW = measureText(no.valor, 12);
-            drawText(no.valor, x - resW / 2, y + 2, 12, BLACK);
+            int resW = measureText(no.valor, (int) (12 * escala));
+            drawText(no.valor, x - resW / 2, y + 2, (int)(escala * 12), BLACK);
         }
     }
 
+    private int alturaArvore(No no) {
+	if ( no == null ) return -1;
+	int esquerda = alturaArvore(no.esquerda);
+	int direita = alturaArvore(no.direita);
+
+	if ( esquerda > direita) {
+		return esquerda + 1;
+	} else {
+		return direita + 1;
+	}
+    }
+    
     public static void main(String[] args) {
         new Window();
     }

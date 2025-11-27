@@ -132,9 +132,9 @@ public class Window extends EngineFrame {
     private void desenharArvore(No no, double x, double y, double offset, double escala) {
         if (no == null) return;
 	
-	
+	offset *= escala;
         double raio = 16 * escala;
-        double distY = 45 * escala;
+        double distY = 45;
         double fatorReducao = 2;
 
         if (no.esquerda != null) {
